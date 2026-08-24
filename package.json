@@ -1,0 +1,26 @@
+{
+  "name": "soumik-portal",
+  "version": "1.0.0",
+  "description": "Production landing page with secured lead capture and auto-refresh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "geoip-lite": "^2.0.3",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.7",
+    "ua-parser-js": "^2.0.10",
+    "validator": "^13.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

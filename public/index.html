@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dt. Soumik Agasti | Beyond Blood Sugar - Clinical Nutrition & Diabetes Specialist</title>
+  <meta name="description" content="Specialised clinical nutrition, diabetes reversal, PCOD, thyroid, and rehab care by Dt. Soumik Agasti.">
+  
+  <link rel="icon" type="image/png" href="/doctor_soumik.jpg">
+  <link rel="shortcut icon" href="/doctor_soumik.jpg">
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            aqua: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+            leaf: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-aqua-500 selection:text-white">
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a 
+    href="https://wa.me/917750916169?text=Hello%20Dt.%20Soumik%20Agasti,%20I%20would%20like%20to%20book%20a%20clinical%20nutrition%20consultation." 
+    target="_blank" 
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-4 py-3 rounded-full shadow-xl shadow-green-500/20 transition-all transform hover:scale-105"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="font-extrabold text-xs uppercase tracking-wider hidden sm:inline-block">Book on WhatsApp</span>
+  </a>
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-aqua-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-aqua-500 to-leaf-500 flex items-center justify-center text-white shadow-md shadow-aqua-500/20">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 flex items-center">
+            Beyond <span class="text-aqua-600 ml-1">Blood Sugar</span>
+          </span>
+          <span class="text-[9px] uppercase tracking-widest text-leaf-600 font-extrabold block">Nutrition • Balance • Freedom</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider text-slate-600">
+        <a href="#speciality" class="hover:text-aqua-600 transition">Specialities</a>
+        <a href="#protocol" class="hover:text-aqua-600 transition">7-Step Protocol</a>
+        <a href="#about" class="hover:text-aqua-600 transition">About Dietitian</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+917750916169" class="flex items-center gap-2 bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-700 px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-leaf-600"></i>
+          <span>+91 7750916169</span>
+        </a>
+        <a href="#book" class="bg-gradient-to-r from-aqua-600 to-leaf-600 hover:opacity-95 text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-aqua-600/25 transition">
+          Consult Online
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="py-12 sm:py-20 bg-gradient-to-b from-aqua-50/50 via-leaf-50/30 to-white border-b border-aqua-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-leaf-100 border border-leaf-200 text-leaf-700 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-leaf-500 animate-pulse"></span>
+            Taking Consultations Online Worldwide
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.2]">
+            Nurturing Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-aqua-600 to-leaf-600">Health Every Day</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            A specialised venture for pre-diabetic, diabetic individuals, hormonal balance, and sports rehab. Delivering expert clinical care tailored just for you.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#book" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-aqua-600 to-leaf-600 hover:opacity-95 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-aqua-600/20 transition">
+              Book Your Appointment
+            </a>
+            <a href="https://instagram.com/soumikagasttii" target="_blank" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white border border-aqua-200 hover:border-aqua-500 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+              <i data-lucide="instagram" class="w-4 h-4 text-pink-600"></i>
+              <span>@soumikagasttii</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-aqua-100">
+            <div>
+              <span class="text-xl sm:text-2xl font-black text-slate-900">1-on-1</span>
+              <p class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">Assessment Call</p>
+            </div>
+            <div>
+              <span class="text-xl sm:text-2xl font-black text-aqua-600">Weekly</span>
+              <p class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">Check-Ins</p>
+            </div>
+            <div>
+              <span class="text-xl sm:text-2xl font-black text-leaf-600">24*7</span>
+              <p class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">Direct Support</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Profile Card -->
+        <div id="about" class="lg:col-span-5 flex justify-center">
+          <div class="bg-white p-7 rounded-3xl shadow-xl border border-aqua-100 text-center max-w-sm w-full space-y-4 relative">
+            <div class="w-44 h-44 rounded-full border-4 border-aqua-500 p-1 mx-auto overflow-hidden bg-aqua-50 shadow-inner">
+              <img src="/doctor_soumik.jpg" alt="Dt. Soumik Agasti" class="w-full h-full object-cover rounded-full" onerror="this.src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80'">
+            </div>
+            <div>
+              <h3 class="text-xl font-black text-slate-900 uppercase">Dt. Soumik Agasti</h3>
+              <p class="text-xs font-bold text-aqua-700">MS. Clinical Nutrition | Rehab & Prehab Specialist</p>
+            </div>
+            <div class="bg-aqua-50/70 border border-aqua-100 p-4 rounded-2xl text-xs text-slate-700 text-left space-y-1.5 font-medium">
+              <p>🌱 <strong>Venture:</strong> Beyond Blood Sugar</p>
+              <p>🎯 <strong>Speciality:</strong> Diabetes, PCOD, Gut & Rehab</p>
+              <p>📍 <strong>Mode:</strong> Taking Consultations Online</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALITIES / CONDITIONS MANAGED -->
+  <section id="speciality" class="py-16 bg-white border-b border-aqua-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-leaf-600 block mb-1">Clinical Capabilities</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Conditions & Programs Managed</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-aqua-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-aqua-100 text-aqua-700 flex items-center justify-center mx-auto"><i data-lucide="droplet" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Diabetes & Pre-Diabetes</h4>
+          <p class="text-xs text-slate-500">Targeted blood glucose reversal and glycemic balance.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-leaf-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center mx-auto"><i data-lucide="heart" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">PCOD & PMOS</h4>
+          <p class="text-xs text-slate-500">Hormonal and menstrual regulation through nutrition.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-aqua-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-aqua-100 text-aqua-700 flex items-center justify-center mx-auto"><i data-lucide="scale" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Obesity & Weight Loss</h4>
+          <p class="text-xs text-slate-500">Sustainable body recomposition without crash starvation.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-leaf-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center mx-auto"><i data-lucide="shield" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Thyroid & Lipid Profile</h4>
+          <p class="text-xs text-slate-500">Metabolic correction for cholesterol & triglycerides.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-aqua-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-aqua-100 text-aqua-700 flex items-center justify-center mx-auto"><i data-lucide="smile" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Acidity, GERD & IBS</h4>
+          <p class="text-xs text-slate-500">Gut microbiome recovery & optimal digestion.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-leaf-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center mx-auto"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Pregnancy Nutrition</h4>
+          <p class="text-xs text-slate-500">Pre and post pregnancy vital maternal nutrition plans.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-aqua-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-aqua-100 text-aqua-700 flex items-center justify-center mx-auto"><i data-lucide="dumbbell" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Sports & Gym Rehab</h4>
+          <p class="text-xs text-slate-500">Injury management, prehab routines & athletic diet.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 text-center space-y-2 hover:border-leaf-500 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-leaf-100 text-leaf-700 flex items-center justify-center mx-auto"><i data-lucide="zap" class="w-5 h-5"></i></div>
+          <h4 class="font-extrabold text-sm text-slate-900">Uric Acid & Pain Relief</h4>
+          <p class="text-xs text-slate-500">Anti-inflammatory clinical pain recovery planning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7-STEP TRANSFORMATION PROTOCOL -->
+  <section id="protocol" class="py-16 bg-gradient-to-b from-white via-aqua-50/30 to-white border-b border-aqua-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-aqua-600 block mb-1">From Consultation To Full Transformation</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">What Your Care Journey Includes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 shadow-sm">
+          <span class="text-xs font-black text-aqua-600 block mb-1">STEP 01</span>
+          <h4 class="font-bold text-slate-900 mb-1">Assessment Call</h4>
+          <p class="text-xs text-slate-500">In-depth clinical background and daily routine review.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 shadow-sm">
+          <span class="text-xs font-black text-aqua-600 block mb-1">STEP 02</span>
+          <h4 class="font-bold text-slate-900 mb-1">Tailored Nutrition</h4>
+          <p class="text-xs text-slate-500">Targeted clinical macro and micro dietary framework.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 shadow-sm">
+          <span class="text-xs font-black text-aqua-600 block mb-1">STEP 03</span>
+          <h4 class="font-bold text-slate-900 mb-1">Personalised Workout</h4>
+          <p class="text-xs text-slate-500">Joint-friendly prehab and exercise guidance.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-aqua-100 shadow-sm">
+          <span class="text-xs font-black text-aqua-600 block mb-1">STEP 04</span>
+          <h4 class="font-bold text-slate-900 mb-1">Weekly Check-Ins</h4>
+          <p class="text-xs text-slate-500">Progressive metric tracking and diet adjustment.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-leaf-200 shadow-sm">
+          <span class="text-xs font-black text-leaf-600 block mb-1">STEP 05</span>
+          <h4 class="font-bold text-slate-900 mb-1">24*7 Support</h4>
+          <p class="text-xs text-slate-500">Continuous assistance on WhatsApp when needed.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-leaf-200 shadow-sm">
+          <span class="text-xs font-black text-leaf-600 block mb-1">STEP 06</span>
+          <h4 class="font-bold text-slate-900 mb-1">Psychological Boost</h4>
+          <p class="text-xs text-slate-500">Behavioral guidance and sustainable habits.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-leaf-200 shadow-sm col-span-1 sm:col-span-2">
+          <span class="text-xs font-black text-leaf-600 block mb-1">STEP 07</span>
+          <h4 class="font-bold text-slate-900 mb-1">Scientific Supplement Guidance</h4>
+          <p class="text-xs text-slate-500">Safe evidence-based supplement advice aligned to blood test markers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT BOOKING FORM -->
+  <section id="book" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-aqua-50 via-white to-leaf-50 border border-aqua-200 p-8 sm:p-12 rounded-3xl shadow-xl relative">
+        
+        <div class="max-w-xl mx-auto text-center space-y-2 mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-aqua-700">Online Consultation Desk</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Book Your Appointment With Dt. Soumik</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Share your details below. Dt. Soumik Agasti will reach out directly on WhatsApp/Call to confirm your slot.</p>
+        </div>
+
+        <div id="formAlert" class="hidden mb-6 p-4 rounded-xl text-xs font-bold text-center"></div>
+
+        <form id="consultForm" class="space-y-4 text-left">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase font-bold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="patientName" required placeholder="e.g. Rahul Sharma" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600 shadow-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+              <input type="tel" id="patientPhone" required placeholder="e.g. 9876543210" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600 shadow-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase font-bold text-slate-700 mb-1">Primary Condition / Goal *</label>
+              <select id="healthCondition" required class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-aqua-600 shadow-sm">
+                <option value="" disabled selected>Select Condition</option>
+                <option value="Pre-Diabetes / Diabetes Management">Pre-Diabetes / Diabetes Management</option>
+                <option value="Obesity & Weight Management">Obesity & Weight Management</option>
+                <option value="PCOD / PMOS Hormonal Care">PCOD / PMOS Hormonal Care</option>
+                <option value="Thyroid / Lipid Profile Care">Thyroid / Lipid Profile Care</option>
+                <option value="Acidity, GERD & IBS Gut Care">Acidity, GERD & IBS Gut Care</option>
+                <option value="Uric Acid & Joint Pain Management">Uric Acid & Joint Pain Management</option>
+                <option value="Pre / Post Pregnancy Nutrition">Pre / Post Pregnancy Nutrition</option>
+                <option value="Sports Injury Rehab & Gym Prehab">Sports Injury Rehab & Gym Prehab</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase font-bold text-slate-700 mb-1">Consultation Preference</label>
+              <select id="consultMode" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-aqua-600 shadow-sm">
+                <option value="Online Video / WhatsApp Call">Online Video / WhatsApp Call</option>
+                <option value="Direct Phone Call Consultation">Direct Phone Call Consultation</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase font-bold text-slate-700 mb-1">Brief Health Notes or Reports (Optional)</label>
+            <textarea id="patientNotes" rows="3" placeholder="Mention recent blood reports, current sugar levels, or medications..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600 shadow-sm"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="w-full py-3.5 bg-gradient-to-r from-aqua-600 to-leaf-600 hover:opacity-95 text-white font-black uppercase tracking-wider rounded-xl text-xs shadow-lg shadow-aqua-600/20 transition active:scale-98 flex items-center justify-center gap-2">
+            <span id="btnText">Request Consultation Now</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-50 text-slate-600 py-10 border-t border-aqua-100 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-extrabold text-slate-900 text-sm">Beyond Blood Sugar • Dt. Soumik Agasti</p>
+        <p class="text-slate-500 mt-0.5">MS. Clinical Nutrition | Rehab & Prehab Specialist</p>
+      </div>
+      <div class="flex items-center gap-5 text-slate-800 font-bold">
+        <a href="tel:+917750916169" class="hover:text-aqua-600 flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-leaf-600"></i> +91 7750916169</a>
+        <a href="https://instagram.com/soumikagasttii" target="_blank" class="hover:text-aqua-600 flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-600"></i> @soumikagasttii</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const consultForm = document.getElementById('consultForm');
+    const formAlert = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+
+    consultForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      btnText.innerText = 'Submitting Request...';
+      formAlert.className = 'hidden';
+
+      const payload = {
+        name: document.getElementById('patientName').value,
+        phone: document.getElementById('patientPhone').value,
+        condition: document.getElementById('healthCondition').value,
+        mode: document.getElementById('consultMode').value,
+        notes: document.getElementById('patientNotes').value
+      };
+
+      try {
+        const res = await fetch('/api/appointment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          formAlert.className = 'block mb-6 p-4 rounded-xl text-xs font-bold text-center bg-leaf-100 border border-leaf-500 text-leaf-700';
+          formAlert.innerText = data.message;
+          consultForm.reset();
+        } else {
+          throw new Error(data.error || 'Submission failed');
+        }
+      } catch (err) {
+        formAlert.className = 'block mb-6 p-4 rounded-xl text-xs font-bold text-center bg-rose-100 border border-rose-500 text-rose-700';
+        formAlert.innerText = err.message || 'Server connection error. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+        btnText.innerText = 'Request Consultation Now';
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

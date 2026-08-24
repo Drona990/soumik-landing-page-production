@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: soumik-app
+    restart: unless-stopped
+    ports:
+      - "3001:3000"     # VPS port 3001 -> Container internal port 3000
+    env_file:
+      - .env
+    volumes:
+      - ./data:/usr/src/app/data

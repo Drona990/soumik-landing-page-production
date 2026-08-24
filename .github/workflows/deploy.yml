@@ -1,0 +1,25 @@
+name: Deploy Docker App to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH and Docker Compose
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}   # <-- Fixed name
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            cd /var/www/soumik-landing-page-production
+            git pull origin main
+            docker compose down
+            docker compose up -d --build
+            docker image prune -f

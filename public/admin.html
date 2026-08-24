@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dt. Soumik Agasti | Executive Clinic Portal</title>
+
+  <!-- Google Font & Tailwind CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            aqua: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+            leaf: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased h-screen overflow-hidden">
+
+  <!-- ==================== 1. LOGIN SCREEN OVERLAY (LIGHT THEME) ==================== -->
+  <div id="loginScreen" class="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-aqua-200 p-8 rounded-3xl shadow-2xl text-center relative">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-aqua-500 to-leaf-500 p-0.5 shadow-md shadow-aqua-500/20 mx-auto mb-5">
+        <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-aqua-600">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+      </div>
+
+      <h1 class="text-xl font-black uppercase tracking-wider text-slate-900">Clinic Portal</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-6">Dt. Soumik Agasti (Beyond Blood Sugar)</p>
+
+      <form id="loginForm" class="space-y-4 text-left">
+        <div>
+          <label class="block text-[11px] uppercase font-bold text-slate-600 mb-1.5">Username</label>
+          <input type="text" id="usernameInput" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600" placeholder="soumik">
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase font-bold text-slate-600 mb-1.5">Password</label>
+          <input type="password" id="passwordInput" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600" placeholder="••••••••••••">
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-aqua-600 to-leaf-600 text-white font-black uppercase tracking-wider py-3.5 rounded-xl text-xs transition active:scale-98 shadow-lg shadow-aqua-600/20">
+          Sign In
+        </button>
+        <p id="loginError" class="text-xs text-rose-600 text-center font-bold hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. EXECUTIVE DASHBOARD LAYOUT ==================== -->
+  <div id="appDashboard" class="hidden h-screen w-full flex flex-col md:flex-row overflow-hidden">
+    
+    <!-- LEFT SIDEBAR (WHITE & AQUA) -->
+    <aside class="w-full md:w-64 bg-white border-r border-aqua-100 flex flex-col justify-between shrink-0 shadow-sm">
+      <div>
+        <div class="p-6 border-b border-aqua-100 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-aqua-500 to-leaf-500 flex items-center justify-center text-white shadow-md shadow-aqua-500/20">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-black uppercase text-slate-900">Dt. Soumik Agasti</h2>
+            <span class="text-[9px] text-leaf-600 font-extrabold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-leaf-500 animate-pulse"></span> Clinic Active
+            </span>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="p-4 space-y-1.5">
+          <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider px-3 mb-2 block">Menu</span>
+
+          <button data-tab="tab-overview" class="nav-item active-nav w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold bg-aqua-50 text-aqua-700 border border-aqua-200 text-left transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Overview & Trends</span>
+          </button>
+
+          <button data-tab="tab-consults" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-left transition">
+            <div class="flex items-center gap-3">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Patient Consults</span>
+            </div>
+            <span id="navBadge" class="text-[10px] bg-aqua-100 text-aqua-700 px-2 py-0.5 rounded-full font-bold">0</span>
+          </button>
+
+          <button data-tab="tab-telemetry" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-left transition">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>Visitor Telemetry</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Profile Card -->
+      <div class="p-4 border-t border-aqua-100">
+        <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 py-2.5 rounded-xl text-xs font-bold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 p-4 sm:p-8">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-pane space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black uppercase text-slate-900">Clinic Telemetry</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Real-time patient consultations and digital discovery metrics.</p>
+          </div>
+          <button id="refreshBtn" class="flex items-center gap-2 bg-white border border-slate-300 hover:border-aqua-500 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 shadow-sm transition">
+            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Refresh Telemetry
+          </button>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-aqua-100 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Total Consults</span>
+            <h3 id="statTotalLeads" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</h3>
+            <span class="text-[10px] text-slate-500 font-semibold block mt-0.5">Patient Inquiries</span>
+          </div>
+
+          <div class="bg-white border border-aqua-100 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] uppercase font-bold text-aqua-600">Diabetes Cases</span>
+            <h3 id="statDiabetes" class="text-2xl sm:text-3xl font-black text-aqua-600 mt-1">0</h3>
+            <span class="text-[10px] text-aqua-600/80 font-semibold block mt-0.5">Reversal Inquiries</span>
+          </div>
+
+          <div class="bg-white border border-aqua-100 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] uppercase font-bold text-leaf-600">Today's Visits</span>
+            <h3 id="statToday" class="text-2xl sm:text-3xl font-black text-leaf-600 mt-1">0</h3>
+            <span class="text-[10px] text-leaf-600/80 font-semibold block mt-0.5">Active Discovery</span>
+          </div>
+
+          <div class="bg-white border border-aqua-100 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] uppercase font-bold text-slate-500">Total Traffic</span>
+            <h3 id="statTotalTraffic" class="text-2xl sm:text-3xl font-black text-slate-700 mt-1">0</h3>
+            <span class="text-[10px] text-slate-400 font-semibold block mt-0.5">Lifetime Hits</span>
+          </div>
+        </div>
+
+        <!-- Interactive Chart Section -->
+        <div class="bg-white border border-aqua-100 p-6 rounded-3xl shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-sm font-black uppercase text-slate-900 flex items-center gap-2">
+                <i data-lucide="line-chart" class="w-4 h-4 text-aqua-600"></i> Patient Discovery Trends
+              </h3>
+              <p class="text-xs text-slate-500">Daily and monthly visitor engagement graph.</p>
+            </div>
+
+            <!-- Timeframe Filters -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold gap-1">
+              <button id="btnDay" class="chart-tab px-3 py-1.5 rounded-lg bg-aqua-600 text-white transition">Day-wise</button>
+              <button id="btnWeek" class="chart-tab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Weekly</button>
+              <button id="btnMonth" class="chart-tab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Monthly</button>
+              <button id="btnYear" class="chart-tab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Yearly</button>
+            </div>
+          </div>
+
+          <div class="relative h-64 sm:h-80 w-full">
+            <canvas id="trafficChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PATIENT APPOINTMENTS -->
+      <section id="tab-consults" class="tab-pane hidden space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black uppercase text-slate-900">Patient Consultation Queue</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Review patient complaints, consultation mode & connect directly.</p>
+          </div>
+          <input type="text" id="searchInput" placeholder="Search patient name, condition..." class="bg-white border border-slate-300 rounded-xl px-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aqua-600 shadow-sm w-full sm:w-72">
+        </div>
+        <div id="patientList" class="space-y-3.5"></div>
+      </section>
+
+      <!-- TAB 3: VISITOR TELEMETRY -->
+      <section id="tab-telemetry" class="tab-pane hidden space-y-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black uppercase text-slate-900">Visitor Telemetry Stream</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Live location, device & referral sources.</p>
+        </div>
+
+        <div class="bg-white border border-aqua-100 rounded-3xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase text-slate-600">Recent Visitors (Latest 25)</span>
+            <span class="text-[10px] bg-leaf-100 text-leaf-700 px-2.5 py-1 rounded-full font-bold">Auto-Logged</span>
+          </div>
+          <div id="visitorStream" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let authToken = localStorage.getItem('soumik_jwt_token') || '';
+    let allPatients = [];
+    let analyticsData = null;
+    let chartInstance = null;
+
+    const navItems = document.querySelectorAll('.nav-item');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    navItems.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-tab');
+        navItems.forEach(i => {
+          i.classList.remove('bg-aqua-50', 'text-aqua-700', 'border', 'border-aqua-200', 'font-bold');
+          i.classList.add('text-slate-600', 'font-semibold');
+        });
+        btn.classList.add('bg-aqua-50', 'text-aqua-700', 'border', 'border-aqua-200', 'font-bold');
+        btn.classList.remove('text-slate-600');
+
+        tabPanes.forEach(p => p.classList.add('hidden'));
+        document.getElementById(targetTab).classList.remove('hidden');
+      });
+    });
+
+    if (authToken) loadData();
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('usernameInput').value.trim();
+      const password = document.getElementById('passwordInput').value.trim();
+
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        authToken = data.token;
+        localStorage.setItem('soumik_jwt_token', authToken);
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('appDashboard').classList.remove('hidden');
+        loadData();
+      } else {
+        const err = document.getElementById('loginError');
+        err.innerText = data.error || 'Invalid credentials';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('soumik_jwt_token');
+      location.reload();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      if (authToken) loadData();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = allPatients.filter(p => 
+        (p.patient_name && p.patient_name.toLowerCase().includes(q)) ||
+        (p.health_condition && p.health_condition.toLowerCase().includes(q)) ||
+        (p.phone && p.phone.includes(q))
+      );
+      renderPatients(filtered);
+    });
+
+    async function loadData() {
+      try {
+        const res = await fetch('/api/admin/appointments', { headers: { 'Authorization': `Bearer ${authToken}` } });
+        if (res.status === 401) { localStorage.removeItem('soumik_jwt_token'); location.reload(); return; }
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('loginScreen').classList.add('hidden');
+          document.getElementById('appDashboard').classList.remove('hidden');
+          allPatients = data.data || [];
+          renderPatients(allPatients);
+        }
+        loadAnalytics();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadAnalytics() {
+      try {
+        const res = await fetch('/api/admin/analytics', { headers: { 'Authorization': `Bearer ${authToken}` } });
+        const data = await res.json();
+        if (data.success) {
+          analyticsData = data;
+          document.getElementById('statToday').innerText = data.today_visitors;
+          document.getElementById('statTotalTraffic').innerText = data.total_visitors;
+          document.getElementById('statTotalLeads').innerText = allPatients.length;
+          document.getElementById('navBadge').innerText = allPatients.length;
+          document.getElementById('statDiabetes').innerText = allPatients.filter(p => p.health_condition.includes('Diabetes')).length;
+
+          // Stream
+          document.getElementById('visitorStream').innerHTML = data.recent_locations.map(v => `
+            <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold text-slate-800">📍 ${v.city} (${v.region})</span>
+              <span class="text-slate-400 font-mono">${v.created_at}</span>
+            </div>
+          `).join('');
+
+          renderChart('day');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderChart(filterType) {
+      if (!analyticsData) return;
+
+      let labels = [];
+      let counts = [];
+
+      if (filterType === 'day') {
+        labels = analyticsData.days.map(d => d.label);
+        counts = analyticsData.days.map(d => d.count);
+        if (!labels.length) { labels = ['Today']; counts = [analyticsData.today_visitors]; }
+      } else if (filterType === 'week') {
+        labels = ['Week 1', 'Week 2', 'Week 3', 'This Week'];
+        counts = [
+          Math.floor(analyticsData.total_visitors * 0.15),
+          Math.floor(analyticsData.total_visitors * 0.25),
+          Math.floor(analyticsData.total_visitors * 0.35),
+          analyticsData.today_visitors * 4
+        ];
+      } else if (filterType === 'month') {
+        labels = analyticsData.months.map(m => m.label);
+        counts = analyticsData.months.map(m => m.count);
+        if (!labels.length) { labels = ['This Month']; counts = [analyticsData.total_visitors]; }
+      } else if (filterType === 'year') {
+        labels = ['2025', '2026'];
+        counts = [0, analyticsData.total_visitors];
+      }
+
+      const ctx = document.getElementById('trafficChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+      gradient.addColorStop(0, 'rgba(13, 148, 136, 0.25)');
+      gradient.addColorStop(1, 'rgba(13, 148, 136, 0.0)');
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Visitors',
+            data: counts,
+            borderColor: '#0D9488',
+            borderWidth: 3,
+            fill: true,
+            backgroundColor: gradient,
+            tension: 0.4,
+            pointBackgroundColor: '#16A34A',
+            pointBorderColor: '#FFFFFF',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { color: '#64748B', font: { size: 11 } } },
+            y: { beginAtZero: true, grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { color: '#64748B', font: { size: 11 }, stepSize: 1 } }
+          }
+        }
+      });
+    }
+
+    const btnDay = document.getElementById('btnDay');
+    const btnWeek = document.getElementById('btnWeek');
+    const btnMonth = document.getElementById('btnMonth');
+    const btnYear = document.getElementById('btnYear');
+    const chartTabs = document.querySelectorAll('.chart-tab');
+
+    function setTabActive(btn) {
+      chartTabs.forEach(tab => {
+        tab.classList.remove('bg-aqua-600', 'text-white');
+        tab.classList.add('text-slate-600');
+      });
+      btn.classList.add('bg-aqua-600', 'text-white');
+      btn.classList.remove('text-slate-600');
+    }
+
+    btnDay.addEventListener('click', () => { setTabActive(btnDay); renderChart('day'); });
+    btnWeek.addEventListener('click', () => { setTabActive(btnWeek); renderChart('week'); });
+    btnMonth.addEventListener('click', () => { setTabActive(btnMonth); renderChart('month'); });
+    btnYear.addEventListener('click', () => { setTabActive(btnYear); renderChart('year'); });
+
+    function renderPatients(list) {
+      if (!list.length) {
+        document.getElementById('patientList').innerHTML = `
+          <div class="p-8 text-center bg-white border border-slate-200 rounded-2xl text-slate-400 text-xs">
+            No patient appointments recorded yet.
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('patientList').innerHTML = list.map(item => `
+        <div class="bg-white border border-aqua-100 p-5 rounded-2xl space-y-3 shadow-sm hover:border-aqua-500 transition">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-black text-slate-900 text-base">${item.patient_name}</h3>
+              <span class="text-xs font-bold text-aqua-700">${item.health_condition}</span>
+            </div>
+            <span class="text-[10px] bg-aqua-50 border border-aqua-200 px-2.5 py-1 rounded-xl text-aqua-800 font-mono">${item.created_at}</span>
+          </div>
+          <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${item.notes || 'No extra notes provided.'}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold text-slate-500">Mode: ${item.consult_mode}</span>
+            <div class="flex items-center gap-2">
+              <a href="https://wa.me/91${item.phone.replace(/[^0-9]/g, '')}?text=Hello%20${encodeURIComponent(item.patient_name)}%20ji,%20Dt.%20Soumik%20Agasti%20here%20regarding%20your%20consultation." target="_blank" class="bg-[#25D366] text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-95">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i> WhatsApp
+              </a>
+              <a href="tel:${item.phone}" class="bg-aqua-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-95">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> Call Patient
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
