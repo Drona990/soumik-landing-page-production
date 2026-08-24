@@ -15,11 +15,13 @@ jobs:
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}   # <-- Fixed name
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.VPS_PORT }}
           script: |
             cd /var/www/soumik-landing-page-production
-            git pull origin main
+            git fetch --all
+            git reset --hard origin/main
             docker compose down
-            docker compose up -d --build
+            docker compose build --no-cache
+            docker compose up -d --force-recreate
             docker image prune -f
